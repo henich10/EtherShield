@@ -1,0 +1,30 @@
+{
+  "name": "certichain",
+  "version": "1.0.0",
+  "description": "CertiChain : vérification de diplômes et certificats sur blockchain (Ethereum, Solidity, Merkle)",
+  "main": "index.js",
+  "scripts": {
+    "test": "hardhat test",
+    "compile": "hardhat compile",
+    "node": "hardhat node",
+    "deploy": "hardhat run scripts/deploy.js --network localhost",
+    "samples": "node scripts/make-samples.js",
+    "batch": "hardhat run scripts/batch.js --network localhost",
+    "verify": "node scripts/verify.js",
+    "serve": "node scripts/serve.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "hardhat": "^2.30.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "ethers": "^6.17.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
