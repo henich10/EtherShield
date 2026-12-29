@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CertiChain · Vérification de diplômes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 class="brand">CertiChain</h1>
+    <nav class="tabs" role="tablist" aria-label="Espaces">
+      <button role="tab" id="tab-verify" aria-selected="true" aria-controls="panel-verify">Vérifier un diplôme</button>
+      <button role="tab" id="tab-issuer" aria-selected="false" aria-controls="panel-issuer">Espace émetteur</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="panel-verify" role="tabpanel" aria-labelledby="tab-verify">
+      <h2 class="headline">Ce diplôme est-il authentique&nbsp;?</h2>
+      <p class="lead">Déposez le PDF. Son empreinte est comparée à celle enregistrée sur la blockchain par l’université. Le fichier ne quitte jamais votre navigateur.</p>
+
+      <div id="drop-verify" class="drop" tabindex="0" role="button" aria-label="Déposer un diplôme PDF">
+        <input id="file-verify" type="file" accept=".pdf,.json,application/pdf,application/json" multiple hidden>
+        <strong>Déposez le diplôme PDF ici</strong>
+        <span>ou cliquez pour le choisir. Si le diplôme fait partie d’une promotion, ajoutez aussi le fichier de preuves (.json) remis par l’université.</span>
+      </div>
+
+      <div id="result" class="result" hidden aria-live="polite"></div>
+    </section>
+
+    <section id="panel-issuer" role="tabpanel" aria-labelledby="tab-issuer" hidden>
+      <h2 class="headline">Espace émetteur</h2>
+      <p class="lead">Réservé aux comptes autorisés par l’administrateur du contrat. Chaque action est une transaction signée dans MetaMask.</p>
+
+      <div class="wallet">
+        <button id="btn-connect" class="btn">Connecter MetaMask</button>
+        <p id="wallet-status" class="muted" role="status">Aucun portefeuille connecté.</p>
+      </div>
+
+      <div class="block">
+        <h3>Enregistrer un diplôme</h3>
+        <p class="muted">Un PDF, une transaction.</p>
+        <input id="issue-file" type="file" accept=".pdf,application/pdf">
+        <p id="issue-hash" class="hash" hidden></p>
+        <button id="btn-issue" class="btn" disabled>Enregistrer ce diplôme</button>
+        <p id="issue-msg" class="msg" role="status"></p>
+      </div>
+
+      <div class="block">
+        <h3>Enregistrer une promotion</h3>
+        <p class="muted">Tous les PDF du lot en une seule transaction : seule la racine de l’arbre de Merkle est écrite sur la blockchain.</p>
+        <label class="field">Nom du lot
+          <input id="batch-label" type="text" value="Promotion SSIR 2026" maxlength="80">
+        </label>
+        <input id="batch-files" type="file" accept=".pdf,application/pdf" multiple>
+        <p id="batch-info" class="muted" hidden></p>
+        <button id="btn-batch" class="btn" disabled>Enregistrer la promotion</button>
+        <p id="batch-msg" class="msg" role="status"></p>
+        <button id="btn-proofs" class="btn secondary" hidden>Télécharger le fichier de preuves</button>
+      </div>
+
+      <div class="block">
+        <h3>Révoquer</h3>
+        <p class="muted">Un diplôme annulé reste visible sur la blockchain, avec le statut « révoqué ».</p>
+        <input id="revoke-file" type="file" accept=".pdf,application/pdf">
+        <button id="btn-revoke" class="btn danger" disabled>Révoquer ce diplôme</button>
+        <label class="field">Ou racine d’un lot entier
+          <input id="revoke-root" type="text" placeholder="0x…" spellcheck="false">
+        </label>
+        <button id="btn-revoke-batch" class="btn danger">Révoquer le lot</button>
+        <p id="revoke-msg" class="msg" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="net-info">Contrat non configuré.</span>
+  </footer>
+
+  <script src="vendor/ethers.umd.min.js"></script>
+  <script src="merkle.js"></script>
+  <script src="config.js" onerror="window.CERTICHAIN_MISSING=true"></script>
+  <script src="app.js"></script>
+</body>
+</html>
